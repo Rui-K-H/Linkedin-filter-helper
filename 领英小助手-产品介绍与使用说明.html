@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>领英小助手 - 产品介绍与使用说明</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+  .hero { background: linear-gradient(135deg, #0a66c2 0%, #004182 100%); color: #fff; padding: 60px 20px; text-align: center; }
+  .hero h1 { font-size: 36px; margin-bottom: 12px; }
+  .hero p { font-size: 18px; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+  .hero .badge { display: inline-block; background: rgba(255,255,255,0.2); border-radius: 20px; padding: 6px 16px; font-size: 13px; margin-top: 16px; }
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 20px; }
+  .section { background: #fff; border-radius: 12px; padding: 32px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .section h2 { font-size: 22px; color: #0a66c2; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #eef3f8; }
+  .section h3 { font-size: 17px; color: #444; margin: 20px 0 10px; }
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .feature-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; transition: box-shadow 0.2s; }
+  .feature-card:hover { box-shadow: 0 4px 12px rgba(10,102,194,0.12); }
+  .feature-card .icon { font-size: 28px; margin-bottom: 10px; }
+  .feature-card h4 { font-size: 15px; color: #222; margin-bottom: 6px; }
+  .feature-card p { font-size: 13px; color: #666; line-height: 1.5; }
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start; }
+  .step-num { flex-shrink: 0; width: 36px; height: 36px; background: #0a66c2; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 15px; }
+  .step-content { flex: 1; }
+  .step-content h4 { font-size: 15px; margin-bottom: 4px; }
+  .step-content p { font-size: 13px; color: #666; }
+  .tag { display: inline-block; background: #eef3f8; color: #0a66c2; border-radius: 4px; padding: 2px 8px; font-size: 12px; margin-right: 6px; }
+  .screenshot-placeholder { background: #f0f3f6; border: 2px dashed #c8d0da; border-radius: 8px; padding: 40px; text-align: center; color: #999; font-size: 14px; margin: 12px 0; }
+  .tip { background: #fffbe6; border-left: 4px solid #f5a623; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 13px; margin: 12px 0; }
+  .tip strong { color: #d48806; }
+  .faq-item { margin-bottom: 12px; }
+  .faq-q { font-weight: 600; font-size: 14px; color: #333; margin-bottom: 4px; }
+  .faq-a { font-size: 13px; color: #666; }
+  .footer { text-align: center; padding: 32px 20px; color: #999; font-size: 13px; }
+  @media (max-width: 600px) { .hero h1 { font-size: 26px; } .feature-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>领英小助手</h1>
+  <p>基于 AI 的 LinkedIn 候选人分析与人才地图工具，让招聘筛选更高效</p>
+</div>
+
+<div class="container">
+
+  <!-- 产品概述 -->
+  <div class="section">
+    <h2>产品概述</h2>
+    <p style="font-size:14px;color:#555;line-height:1.8;">
+      <strong>领英小助手</strong> 是一款 Chrome 浏览器扩展，支持侧边栏和独立浮窗两种使用模式。在浏览 LinkedIn 候选人页面时，可选择在浏览器侧边栏中打开 AI 分析面板，也可切换为可拖动、可缩放的独立浮窗模式，灵活适配不同使用习惯。无需切换页面，即可完成候选人解析、匹配度评分、面试问题生成、人才地图构建等工作，大幅提升招聘效率。
+    </p>
+    <div style="margin-top:16px;">
+      <span class="tag">AI 智能分析</span>
+      <span class="tag">人才地图可视化</span>
+      <span class="tag">浏览记录管理</span>
+      <span class="tag">岗位 JD 管理</span>
+      <span class="tag">数据导出</span>
+    </div>
+  </div>
+
+  <!-- 核心功能 -->
+  <div class="section">
+    <h2>核心功能</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="icon">🤖</div>
+        <h4>AI 智能分析</h4>
+        <p>自动解析候选人经历、技能、教育背景，生成总结、匹配度评分和面试问题建议，一键快速评估候选人价值。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">🗺️</div>
+        <h4>人才地图</h4>
+        <p>将候选人按公司→部门→职级结构化管理，生成可交互的组织架构图，支持拖拽调整、缩放导出。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📋</div>
+        <h4>浏览记录</h4>
+        <p>自动保存浏览过的候选人，支持搜索、多选、批量加入人才地图，随时回溯历史记录。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📝</div>
+        <h4>岗位 JD 管理</h4>
+        <p>创建和管理招聘岗位，记录 JD 描述，与候选人分析联动，快速判断匹配程度。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📊</div>
+        <h4>数据仪表盘</h4>
+        <p>总览人才库中部门分布、地区分布、任职时长分布、教育院校 TOP 等关键指标。</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">📤</div>
+        <h4>导出与分享</h4>
+        <p>支持将候选人信息、组织架构图导出为文件，方便存档和团队分享。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 使用流程 -->
+  <div class="section">
+    <h2>使用流程</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>安装扩展</h4>
+          <p>下载扩展文件夹，在 Chrome 地址栏输入 <code>chrome://extensions/</code>，开启"开发者模式"，点击"加载已解压的扩展程序"，选择文件夹完成安装。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>打开候选人页面</h4>
+          <p>在 LinkedIn 上浏览任意候选人个人主页，点击浏览器工具栏中的扩展图标，或点击页面上的浮动按钮，侧边栏将自动打开。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>查看 AI 分析结果</h4>
+          <p>侧边栏自动抓取候选人信息并生成分析，包括：个人总结、技能标签、匹配度评分、推荐面试问题等。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>加入人才地图</h4>
+          <p>点击"加入人才地图"按钮，选择对应公司和部门，候选人将自动归入组织架构图中。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>管理 & 导出</h4>
+          <p>在"人才地图"选项卡中查看完整组织架构图，支持缩放、拖拽调整、导出 SVG；在"浏览记录"中批量管理历史候选人。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI 分析功能配置 -->
+  <div class="section">
+    <h2>AI 分析功能配置</h2>
+    <p style="font-size:13px;color:#666;margin-bottom:16px;">AI 分析功能需要一台叫做 <strong>「本地服务」</strong>的程序在后台运行，它负责把扩展的请求发送到腾讯云混元 AI。按以下步骤完成配置即可使用，全程约 10~15 分钟。</p>
+
+    <div style="background:#fff3cd;border-left:4px solid #ffc107;padding:14px 16px;border-radius:0 8px 8px 0;font-size:13px;color:#856404;margin-bottom:20px;">
+      <strong>⚠️ 配置前需要准备：</strong><br>
+      ① 一个 <strong>腾讯云账号</strong>（没有的话注册一个，用微信扫码即可）<br>
+      ② 能访问 <strong>https://console.cloud.tencent.com</strong>（腾讯云控制台）
+    </div>
+
+    <!-- 步骤 1 -->
+    <div style="border:1px solid #e0e0e0;border-radius:10px;padding:20px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;background:#0a66c2;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;flex-shrink:0;">1</div>
+        <h3 style="margin:0;font-size:16px;color:#0a66c2;">安装 Node.js（仅需一次）</h3>
+      </div>
+      <div style="font-size:13px;color:#555;line-height:2;">
+        <p><strong>Node.js 是什么？</strong> 它是一个让电脑能运行本地服务程序的工具，必须安装。</p>
+        <p><strong>操作步骤：</strong></p>
+        <div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:16px;margin:8px 0;font-size:13px;line-height:2.2;">
+          <p>① 打开浏览器，访问 Node.js 官网：<a href="https://nodejs.org/zh-cn" target="_blank" style="color:#0a66c2;font-weight:600;">https://nodejs.org/zh-cn</a></p>
+          <p>② 页面上选择 <strong>LTS 版本（长期支持版）</strong>下载安装包</p>
+          <p>③ 双击下载好的安装包开始安装</p>
+          <p>④ 安装过程中保持默认选项一路点击下一步即可，直到完成</p>
+          <p>⑤ 安装完成后，打开命令行窗口（按键盘 Win + R，输入 cmd，回车），输入以下命令验证：<br>
+            <code style="background:#1e1e1e;color:#4ec9b0;padding:4px 10px;border-radius:6px;">node -v</code><br>
+            如果看到版本号输出（如 <code>v22.12.0</code>），说明安装成功 ✅
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步骤 2 -->
+    <div style="border:1px solid #e0e0e0;border-radius:10px;padding:20px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;background:#0a66c2;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;flex-shrink:0;">2</div>
+        <h3 style="margin:0;font-size:16px;color:#0a66c2;">准备好 server 文件夹</h3>
+      </div>
+      <div style="font-size:13px;color:#555;line-height:2;">
+        <p>扩展文件夹中包含一个名为 <code>server</code> 的子文件夹，这就是本地服务的全部文件。需要将它放到电脑上一个固定的位置。</p>
+        <p><strong>操作步骤：</strong></p>
+        <div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:16px;margin:8px 0;font-size:13px;line-height:2.2;">
+          <p>① 找到扩展文件夹中的 <code>server</code> 文件夹</p>
+          <p>② 将其复制或移动到一个<strong>固定位置</strong>（如桌面、D 盘根目录等），方便以后每次启动服务时找到它</p>
+          <p>③ <strong style="color:#c00;">⚠️ 重要：存放路径必须全为英文和数字，不能包含中文、空格或特殊符号！</strong><br>
+            例如：<code>D:\server</code> 或 <code>C:\linkedin-server</code> 是正确的<br>
+            而 <code>D:\腾讯\server</code> 或 <code>C:\Users\张三\Desktop\server</code> 会导致命令行无法识别
+          </p>
+          <p>④ 确认 <code>server</code> 文件夹内包含 <code>package.json</code>、<code>.env.example</code> 等文件</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步骤 3 -->
+    <div style="border:1px solid #e0e0e0;border-radius:10px;padding:20px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;background:#0a66c2;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;flex-shrink:0;">3</div>
+        <h3 style="margin:0;font-size:16px;color:#0a66c2;">安装服务依赖（仅需一次）</h3>
+      </div>
+      <div style="font-size:13px;color:#555;line-height:2;">
+        <p><strong>操作步骤：</strong></p>
+        <div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:16px;margin:8px 0;font-size:13px;line-height:2.2;">
+          <p>① 打开命令行窗口（按键盘 Win + R，输入 cmd，回车）</p>
+          <p>② 输入以下命令进入 server 文件夹（<strong>将路径替换为你实际存放的位置</strong>）：<br>
+            <code style="display:block;background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;margin:6px 0;font-size:13px;">cd D:\server</code>
+          </p>
+          <p>③ 输入以下命令并回车，安装依赖包：<br>
+            <code style="display:block;background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;margin:6px 0;font-size:13px;">npm install</code>
+          </p>
+          <p>④ 等待安装完成（屏幕会显示多行文字滚动），大约需要 1~3 分钟 ⏳</p>
+          <p>⑤ 当看到类似 <code>added xx packages</code> 的提示时，说明安装成功 ✅</p>
+        </div>
+        <div class="tip"><strong>提示：</strong>如果提示找不到路径，请检查上一步的 cd 命令中的路径是否正确，以及路径中是否含有中文或空格。</div>
+      </div>
+    </div>
+
+    <!-- 步骤 4 -->
+    <div style="border:1px solid #e0e0e0;border-radius:10px;padding:20px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;background:#0a66c2;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;flex-shrink:0;">4</div>
+        <h3 style="margin:0;font-size:16px;color:#0a66c2;">获取腾讯云 API 密钥（仅需一次）</h3>
+      </div>
+      <div style="font-size:13px;color:#555;line-height:2;">
+        <p>这一步是获取调用腾讯云混元 AI 所需的「钥匙」。</p>
+        <p><strong>操作步骤：</strong></p>
+        <div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:16px;margin:8px 0;font-size:13px;line-height:2.2;">
+          <p>① 打开浏览器，访问腾讯云密钥管理页面：<br>
+            <a href="https://console.cloud.tencent.com/cam/capi" target="_blank" style="color:#0a66c2;font-weight:600;">https://console.cloud.tencent.com/cam/capi</a>
+          </p>
+          <p>② 登录腾讯云账号（没有账号可免费注册）</p>
+          <p>③ 在页面上创建新密钥</p>
+          <p>④ 创建成功后页面会显示两个值：<br>
+            　└ <strong>SecretId</strong>：以 <code>AKID</code> 开头的一串字符<br>
+            　└ <strong>SecretKey</strong>：一串随机字符
+          </p>
+          <p>⑤ <strong style="color:#d48806;">⚠️ 立即保存这两个值！</strong> SecretKey 只在创建时显示一次，关闭页面后无法再次查看</p>
+          <p>⑥ 将两个值复制保存到记事本或其他地方备用</p>
+          <p>⑦ 访问腾讯云混元控制台开通服务：<a href="https://console.cloud.tencent.com/hunyuan" target="_blank" style="color:#0a66c2;">https://console.cloud.tencent.com/hunyuan</a>（<code>hunyuan-lite</code> 模型免费使用）</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步骤 5 -->
+    <div style="border:1px solid #e0e0e0;border-radius:10px;padding:20px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;background:#0a66c2;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;flex-shrink:0;">5</div>
+        <h3 style="margin:0;font-size:16px;color:#0a66c2;">填写配置文件</h3>
+      </div>
+      <div style="font-size:13px;color:#555;line-height:2;">
+        <p><strong>操作步骤：</strong></p>
+        <div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:16px;margin:8px 0;font-size:13px;line-height:2.2;">
+          <p>① 在 <code>server</code> 文件夹中找到名为 <code>.env</code> 的文件</p>
+          <p>② 如果看不到 <code>.env</code> 文件，将 <code>.env.example</code> 复制一份并重命名为 <code>.env</code></p>
+          <p>③ 用记事本打开 <code>.env</code> 文件</p>
+          <p>④ 将文件内容<strong>全部替换</strong>为以下内容（注意将占位文字替换为你的实际密钥）：</p>
+          <pre style="background:#1e1e1e;color:#d4d4d4;padding:16px;border-radius:8px;font-size:12px;line-height:2;overflow-x:auto;white-space:pre;"># ===== 腾讯云混元配置 =====
+HUNYUAN_SECRET_ID=这里替换为你的SecretId
+HUNYUAN_SECRET_KEY=这里替换为你的SecretKey
+HUNYUAN_REGION=ap-beijing
+
+# 默认使用的模型
+#   hunyuan-lite           ← 免费
+#   hunyuan-turbos-latest  ← 推荐生产用
+#   hunyuan-pro            ← 更强但收费
+HUNYUAN_MODEL=hunyuan-lite
+
+# ===== 服务配置 =====
+PORT=3210</pre>
+          <p>⑤ 把两处占位文字分别替换为你在上一步获取到的真实 SecretId 和 SecretKey</p>
+          <p>⑥ 保存文件后关闭记事本 ✅</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步骤 6 -->
+    <div style="border:1px solid #e0e0e0;border-radius:10px;padding:20px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;background:#0a66c2;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;flex-shrink:0;">6</div>
+        <h3 style="margin:0;font-size:16px;color:#0a66c2;">启动本地服务 & 设置开机自启</h3>
+      </div>
+      <div style="font-size:13px;color:#555;line-height:2;">
+        <p><strong>方式 A：手动启动（每次重启电脑后需要做）</strong></p>
+        <div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:16px;margin:8px 0;font-size:13px;line-height:2.2;">
+          <p>① 打开命令行窗口（按键盘 Win + R，输入 cmd，回车）</p>
+          <p>② 输入以下命令进入 server 文件夹（<strong>替换为你的实际路径</strong>）：<br>
+            <code style="display:block;background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;margin:6px 0;font-size:13px;">cd /d D:\server</code>
+            <span style="color:#999;font-size:12px;">（注意：如果 server 在 D 盘而当前在 C 盘，需要加 <code>/d</code> 参数跨盘符切换；如果同盘符则不需要）</span>
+          </p>
+          <p>③ 再进入 server 子文件夹：<br>
+            <code style="display:block;background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;margin:6px 0;font-size:13px;">cd server</code>
+          </p>
+          <p>④ 输入以下命令并回车启动服务：<br>
+            <code style="display:block;background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;margin:6px 0;font-size:13px;">npm start</code>
+          </p>
+          <p>⑤ 当看到「领英小助手本地服务已启动」的提示时，说明<strong>启动成功 ✅</strong></p>
+          <p>⑥ <strong style="color:#d48806;">⚠️ 使用此方式时不要关闭命令行窗口！</strong></p>
+        </div>
+
+        <p style="margin-top:20px;"><strong>方式 B：后台运行 + 开机自动启动（推荐，配置一次即可）</strong></p>
+        <p style="font-size:12px;color:#888;">使用 PM2 进程管理器让服务在后台运行，无需命令行窗口，且开机自动恢复。</p>
+        <div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:16px;margin:8px 0;font-size:13px;line-height:2.2;">
+          <p>① 打开命令行，进入 server 文件夹（参考方式 A 的步骤 ②③）</p>
+          <p>② 安装 PM2（仅需一次）：<br>
+            <code style="display:block;background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;margin:6px 0;font-size:13px;">npm install -g pm2</code>
+          </p>
+          <p>③ 用 PM2 启动服务（入口文件是 <code>index.js</code>）：<br>
+            <code style="display:block;background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;margin:6px 0;font-size:13px;">pm2 start index.js --name linkedin-ai</code>
+          </p>
+          <p>④ 保存进程列表：<br>
+            <code style="display:block;background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;margin:6px 0;font-size:13px;">pm2 save</code>
+          </p>
+          <p>⑤ 创建开机自启脚本。在命令行中输入以下<strong>完整的一行</strong>并回车：<br>
+            <code style="display:block;background:#1e1e1e;color:#d4d4d4;padding:10px;border-radius:6px;margin:6px 0;font-size:11px;word-break:break-all;">echo Set ws = CreateObject("WScript.Shell") > "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\linkedin-ai.vbs" & echo ws.Run "cmd /c pm2 resurrect", 0, false >> "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\linkedin-ai.vbs"</code>
+          </p>
+          <p>⑥ 完成后可以关闭命令行窗口。服务已在后台运行，重启电脑后会自动恢复 ✅</p>
+        </div>
+
+        <div class="tip"><strong>PM2 常用命令：</strong><br>
+        查看服务状态：<code>pm2 status</code>　｜
+        重启服务：<code>pm2 restart linkedin-ai</code>　｜
+        停止服务：<code>pm2 stop linkedin-ai</code>　｜
+        查看日志：<code>pm2 logs linkedin-ai</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步骤 7 -->
+    <div style="border:1px solid #e0e0e0;border-radius:10px;padding:20px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="width:36px;height:36px;background:#198754;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;flex-shrink:0;">✓</div>
+        <h3 style="margin:0;font-size:16px;color:#198754;">验证连接</h3>
+      </div>
+      <div style="font-size:13px;color:#555;line-height:2;">
+        <div style="background:#f8f9fa;border:1px solid #dee2e6;border-radius:8px;padding:16px;margin:8px 0;font-size:13px;line-height:2.2;">
+          <p>① 确保上一步的命令行窗口仍在运行状态</p>
+          <p>② 打开 Chrome 浏览器，进入 LinkedIn 候选人页面</p>
+          <p>③ 打开领英小助手扩展侧边栏</p>
+          <p>④ 切换到 <strong>「设置」</strong> 选项卡</p>
+          <p>⑤ 确认「本地 API 服务地址」为 <code>http://localhost:3210</code></p>
+          <p>⑥ 点击 <strong>「测试服务连接」</strong> → 应显示 <span style="color:#198754;font-weight:600;">✅ 连接成功</span></p>
+          <p>⑦ 点击 <strong>「测试 AI 连接」</strong> → 应显示 <span style="color:#198754;font-weight:600;">✅ AI 连接正常</span></p>
+          <p>⑧ 两项测试均通过后，即可正常使用 AI 分析功能 🎉</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模型选择 -->
+    <div style="background:#f0f4f8;border:1px solid #b8d4f0;border-radius:10px;padding:20px;margin-top:20px;">
+      <h3 style="margin:0 0 12px;font-size:15px;color:#0a66c2;">模型选择建议</h3>
+      <p style="font-size:13px;color:#555;margin-bottom:12px;">扩展设置页可以切换 AI 模型，不同模型的特点如下：</p>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <tr style="background:#0a66c2;color:#fff;">
+          <th style="padding:10px 14px;border:none;text-align:left;border-radius:6px 0 0 0;">模型名称</th>
+          <th style="padding:10px 14px;border:none;text-align:left;">费用</th>
+          <th style="padding:10px 14px;border:none;text-align:left;border-radius:0 6px 0 0;">速度和质量</th>
+          <th style="padding:10px 14px;border:none;text-align:left;">推荐场景</th>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;"><code style="background:#e8f4fd;padding:2px 6px;border-radius:4px;color:#0a66c2;">hunyuan-lite</code></td>
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;color:#198754;font-weight:600;">🆓 完全免费</td>
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;">速度快，分析较简单</td>
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;">初次调试、快速筛选</td>
+        </tr>
+        <tr style="background:#f8f9fa;">
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;"><code style="background:#e8f4fd;padding:2px 6px;border-radius:4px;color:#0a66c2;">hunyuan-turbos-latest</code></td>
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;">💰 收费（便宜）</td>
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;">速度较快，质量好</td>
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;">日常生产使用（推荐）</td>
+        </tr>
+        <tr style="background:#fff;">
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;"><code style="background:#e8f4fd;padding:2px 6px;border-radius:4px;color:#0a66c2;">hunyuan-pro</code></td>
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;">💰 收费（较贵）</td>
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;">速度慢，质量最高</td>
+          <td style="padding:10px 14px;border:1px solid #e0e0e0;">深度分析、高管岗位</td>
+        </tr>
+      </table>
+      <p style="font-size:12px;color:#666;margin-top:10px;">💡 腾讯云账号新用户有免费额度，<code>hunyuan-lite</code> 长期使用也不会扣费。</p>
+    </div>
+
+    <!-- 常见问题 -->
+    <div style="margin-top:20px;">
+      <h3 style="font-size:15px;color:#444;margin-bottom:12px;">🛠️ 常见问题排查</h3>
+      <div style="font-size:13px;color:#555;line-height:2;">
+        <div style="background:#fff; border:1px solid #e0e0e0; border-radius:8px; padding:14px 16px; margin-bottom:10px;">
+          <p style="font-weight:600;color:#333;margin:0 0 4px;">❓ 启动服务时提示「无法找到模块」？</p>
+          <p style="margin:0;color:#666;">→ 说明步骤 3（npm install）没有成功，重新做一遍，确保看到 <code>added xx packages</code> 再继续。</p>
+        </div>
+        <div style="background:#fff; border:1px solid #e0e0e0; border-radius:8px; padding:14px 16px; margin-bottom:10px;">
+          <p style="font-weight:600;color:#333;margin:0 0 4px;">❓ 「测试服务连接」失败？</p>
+          <p style="margin:0;color:#666;">→ 黑色窗口被关了，重新做步骤 6 启动服务。或者端口 3210 被其他程序占用，可以修改 <code>.env</code> 里的 <code>PORT=3211</code>，然后重启服务。</p>
+        </div>
+        <div style="background:#fff; border:1px solid #e0e0e0; border-radius:8px; padding:14px 16px; margin-bottom:10px;">
+          <p style="font-weight:600;color:#333;margin:0 0 4px;">❓ 「测试 AI 连接」失败，提示 AuthFailure？</p>
+          <p style="margin:0;color:#666;">→ <code>.env</code> 里的 SecretId 或 SecretKey 填错了，回到腾讯云控制台重新复制粘贴（注意首尾不要有空格）。</p>
+        </div>
+        <div style="background:#fff; border:1px solid #e0e0e0; border-radius:8px; padding:14px 16px; margin-bottom:10px;">
+          <p style="font-weight:600;color:#333;margin:0 0 4px;">❓ AI 分析返回的内容是乱码或英文？</p>
+          <p style="margin:0;color:#666;">→ 在扩展「设置」页切换模型为 <code>hunyuan-turbos-latest</code>，然后重新分析。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 功能详解 -->
+  <div class="section">
+    <h2>功能详解</h2>
+
+    <h3>① AI 分析选项卡</h3>
+    <p style="font-size:13px;color:#666;margin-bottom:8px;">侧边栏打开后默认显示此页。系统自动解析当前候选人的：</p>
+    <ul style="font-size:13px;color:#555;padding-left:20px;line-height:2;">
+      <li>基本信息（姓名、 headline、地点）</li>
+      <li>工作经历（公司、职位、时长、描述）</li>
+      <li>教育背景（学校、专业、学位）</li>
+      <li>技能标签</li>
+    </ul>
+    <p style="font-size:13px;color:#666;margin:8px 0;">AI 基于以上信息生成：个人总结、岗位匹配度评分、面试提问建议，辅助您快速判断候选人是否值得深入沟通。</p>
+    <div class="tip"><strong>提示：</strong>AI 分析功能需要本地服务支持。请确保已按照「AI 分析功能配置」章节完成 Node.js 服务启动，并在扩展「设置」选项卡中确认服务连接状态正常。</div>
+
+    <h3>② 人才地图选项卡</h3>
+    <p style="font-size:13px;color:#666;margin-bottom:8px;">以组织架构图形式展示人才库，结构为：<code>公司 → 部门 → 职级 → 人选</code></p>
+    <ul style="font-size:13px;color:#555;padding-left:20px;line-height:2;">
+      <li><strong>公司管理</strong>：可新建/编辑公司名称、行业、名企标签</li>
+      <li><strong>部门管理</strong>：支持多级部门（如 研发部 → 后端组），可拖拽调整层级关系</li>
+      <li><strong>职级管理</strong>：自定义职级体系（如 Partner → Head → VP → Director → Senior → IC）</li>
+      <li><strong>画布操作</strong>：支持鼠标滚轮缩放（Ctrl+滚轮）、适应窗口、导出 SVG/PNG</li>
+      <li><strong>节点编辑</strong>：点击公司/部门/职级节点可直接重命名</li>
+    </ul>
+
+    <h3>③ 浏览记录选项卡</h3>
+    <p style="font-size:13px;color:#666;margin-bottom:8px;">自动记录所有浏览过的 LinkedIn 候选人，支持：</p>
+    <ul style="font-size:13px;color:#555;padding-left:20px;line-height:2;">
+      <li>搜索过滤（按姓名、公司、职位）</li>
+      <li>单选/多选（复选框模式）</li>
+      <li>批量加入人才地图</li>
+      <li>删除记录</li>
+      <li>点击记录直接跳转回 LinkedIn 原页面</li>
+    </ul>
+
+    <h3>④ 岗位管理选项卡</h3>
+    <p style="font-size:13px;color:#666;">创建招聘岗位并填写 JD，在分析候选人时可选择对应岗位进行匹配度评估。</p>
+
+    <h3>⑤ 仪表盘选项卡</h3>
+    <p style="font-size:13px;color:#666;margin-bottom:8px;">展示当前人才库的核心统计指标：</p>
+    <ul style="font-size:13px;color:#555;padding-left:20px;line-height:2;">
+      <li>总人数 & 当前公司平均任职时长</li>
+      <li>部门分布（饼图）</li>
+      <li>地区分布 TOP 8（柱状图）</li>
+      <li>教育院校 TOP 8（水平条图）</li>
+      <li>任职时长分布（柱状图）</li>
+    </ul>
+  </div>
+
+  <!-- 常见问题 -->
+  <div class="section">
+    <h2>常见问题（FAQ）</h2>
+    <div class="faq-item">
+      <div class="faq-q">Q：侧边栏点击后没有自动打开怎么办？</div>
+      <div class="faq-a">请确认扩展已成功安装且"侧边栏"模式已启用。在 LinkedIn 页面点击工具栏中的扩展图标，选择"在侧边栏中打开"。如仍无效，请尝试在 <code>chrome://extensions/</code> 中重新加载扩展。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q：AI 分析一直显示"无法连接本地服务"？</div>
+      <div class="faq-a">请确认 <code>server/</code> 目录下的本地服务已启动（运行 <code>npm start</code>），且命令行窗口未关闭。也可在扩展「设置」选项卡中点击「测试服务连接」来诊断问题。若端口 3210 被占用，可修改 <code>.env</code> 中的 <code>PORT</code> 值后重启服务。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q：组织架构图显示不全或错位？</div>
+      <div class="faq-a">请点击人才地图页上方的"适应"按钮自动缩放画布；也可使用鼠标 Ctrl+滚轮手动缩放。如节点文字过长，悬停时会显示完整内容的提示。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q：如何将扩展分享给同事使用？</div>
+      <div class="faq-a">将整个扩展文件夹打包发送，同事在 Chrome 开发者模式下加载即可。也可将此 HTML 文件发送给他们，帮助他们快速了解功能与使用方法。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q：数据保存在哪里？会泄露吗？</div>
+      <div class="faq-a">所有数据保存在浏览器本地存储（chrome.storage）中，不会上传到任何服务器。您可随时在"设置"中导出或清除数据。</div>
+    </div>
+  </div>
+
+  <!-- 技术支持 -->
+  <div class="section">
+    <h2>技术支持 & 反馈</h2>
+    <p style="font-size:14px;color:#555;line-height:1.8;">
+      如遇问题或需要功能定制，请联系开发者。
+    </p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>领英小助手 &copy; 2026 &nbsp;|&nbsp; Chrome 扩展 &nbsp;|&nbsp; 内部使用</p>
+</div>
+
+</body>
+</html>
